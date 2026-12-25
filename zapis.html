@@ -1116,11 +1116,11 @@
 
         <div class="field-group">
           <div class="label-row">
-            <label for="bkService">Выберите формат сеанса</label>
-            <a href="format.html" class="format-more-link">Подробнее о форматах и стоимости</a>
+            <label for="bkService">Выберите сеанс</label>
+            <a href="format.html?v=2" class="format-more-link">Подробнее о сеансах и стоимости</a>
           </div>
           <select id="bkService" class="field-input" required>
-            <option value="">— Выберите формат —</option>
+            <option value="">— Выберите сеанс —</option>
             <option value="intro">Ознакомительный приём — 2 500 ₽</option>
             <option value="viscero">Висцеральная коррекция — 5 000 ₽</option>
             <option value="fascia">Фасциопатия — 6 000 ₽</option>
@@ -1185,7 +1185,7 @@
 
         <div class="confirm-details">
           <div class="confirm-row hidden" id="confServiceRow">
-            <span>Формат:</span>
+            <span>Сеанс:</span>
             <strong id="confService">—</strong>
           </div>
           <div class="confirm-row">
@@ -1701,7 +1701,7 @@
         var serviceSlug = serviceSelect ? serviceSelect.value : '';
         var serviceInfo = SERVICE_CATALOG[serviceSlug] || null;
         if (!serviceInfo) {
-          feedback.innerHTML = '<div class="booking-status error">Пожалуйста, выберите формат сеанса.</div>';
+          feedback.innerHTML = '<div class="booking-status error">Пожалуйста, выберите сеанс.</div>';
           if (serviceSelect) serviceSelect.focus();
           return;
         }
@@ -1713,7 +1713,7 @@
         if (messengerText) parts.push('Связаться: ' + messengerText);
         if (rawComment) parts.push(rawComment);
         var tail = parts.join(' | ');
-        var commentVal = 'Формат: ' + serviceInfo.name + ' (' + serviceInfo.price + ').' + (tail ? ' ' + tail : '');
+        var commentVal = 'Сеанс: ' + serviceInfo.name + ' (' + serviceInfo.price + ').' + (tail ? ' ' + tail : '');
 
         if (nameVal.length < 2) {
           feedback.innerHTML = '<div class="booking-status error">Пожалуйста, укажите ваше имя.</div>';
