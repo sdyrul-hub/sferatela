@@ -290,41 +290,43 @@
       margin-top: 6px;
     }
 
-    /* Mini-Calendar with Weekdays (Mon-Sun) */
+    /* Mini-Calendar with Weekdays (Mon-Sun) — compact & high-contrast */
     .calendar-box {
-      background: rgba(250, 245, 232, 0.72);
-      border: 1px solid rgba(176, 141, 79, 0.42);
-      border-radius: 16px;
-      padding: 14px 12px 12px;
-      margin-bottom: 10px;
+      background: linear-gradient(180deg, rgba(255, 252, 244, 0.96) 0%, rgba(246, 236, 211, 0.88) 100%);
+      border: 1.5px solid rgba(176, 141, 79, 0.72);
+      border-radius: 15px;
+      padding: 10px 10px 10px;
+      margin-bottom: 8px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 6px 16px rgba(18, 50, 54, 0.08);
     }
 
     .cal-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
+      gap: 6px;
+      margin-bottom: 8px;
       padding: 0 2px;
     }
 
     .cal-title {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 22px;
-      font-weight: 600;
-      color: var(--teal);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--teal-deep);
       letter-spacing: 0.02em;
       text-align: center;
       flex: 1;
+      line-height: 1.1;
     }
 
     .cal-nav-btn {
-      width: 34px;
-      height: 34px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
-      border: 1px solid rgba(176, 141, 79, 0.55);
+      border: 1.3px solid rgba(176, 141, 79, 0.75);
       background: #FFFDF8;
-      color: var(--teal);
+      color: var(--teal-deep);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -340,38 +342,38 @@
     }
 
     .cal-nav-btn:disabled {
-      opacity: 0.3;
+      opacity: 0.35;
       cursor: default;
     }
 
     .cal-weekdays {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 4px;
-      margin-bottom: 6px;
+      gap: 3px;
+      margin-bottom: 4px;
       text-align: center;
     }
 
     .cal-weekdays span {
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 0.03em;
       color: var(--gold-dark);
-      padding: 2px 0;
+      padding: 1px 0;
     }
 
     .cal-weekdays span.wknd {
-      color: #9A7240;
+      color: #7D5B26;
     }
 
     .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 4px;
+      gap: 3px;
     }
 
     .cal-cell-empty {
-      min-height: 40px;
+      min-height: 35px;
     }
 
     .cal-day {
@@ -382,89 +384,55 @@
       justify-content: center;
       width: 100%;
       min-width: 0;
-      min-height: 40px;
-      padding: 4px 2px 6px;
-      border-radius: 11px;
+      min-height: 35px;
+      padding: 2px 1px 6px;
+      border-radius: 9px;
       border: 1px solid transparent;
       background: transparent;
       font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 400;
-      color: #A6AEAF;
+      font-size: 13px;
+      font-weight: 500;
+      color: #7D888A;
       cursor: default;
       transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.14s ease, box-shadow 0.18s ease;
     }
 
     .cal-day.available {
-      background: linear-gradient(180deg, rgba(255, 253, 248, 0.96) 0%, rgba(216, 190, 135, 0.24) 100%);
-      border-color: rgba(176, 141, 79, 0.62);
-      color: var(--teal);
-      font-weight: 600;
+      background: linear-gradient(180deg, #FFFDF6 0%, #EFE0B8 100%);
+      border: 1.4px solid #A8823F;
+      color: #0E2B2F;
+      font-weight: 700;
       cursor: pointer;
+      box-shadow: 0 2px 6px rgba(143, 109, 52, 0.18);
     }
 
     .cal-day.available::after {
       content: '';
       position: absolute;
-      bottom: 4px;
+      bottom: 3px;
       width: 4px;
       height: 4px;
       border-radius: 50%;
-      background: var(--gold-dark);
+      background: #8F6D34;
     }
 
     .cal-day.available:hover {
+      background: linear-gradient(180deg, #FFF8E6 0%, #E7D099 100%);
       border-color: var(--teal);
       transform: translateY(-1px);
-      box-shadow: 0 4px 10px rgba(18, 50, 54, 0.1);
+      box-shadow: 0 4px 10px rgba(18, 50, 54, 0.18);
     }
 
     .cal-day.selected {
-      background: var(--teal);
-      border-color: var(--gold);
-      color: #FAF5E8;
-      font-weight: 600;
-      box-shadow: 0 6px 14px rgba(18, 50, 54, 0.22);
+      background: linear-gradient(180deg, #164045 0%, #0B2225 100%);
+      border: 1.5px solid #D8BE87;
+      color: #FFFDF8;
+      font-weight: 700;
+      box-shadow: 0 5px 14px rgba(11, 34, 37, 0.34);
     }
 
     .cal-day.selected::after {
-      background: var(--gold-light);
-    }
-
-    .cal-legend {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-      padding-top: 8px;
-      border-top: 1px solid rgba(176, 141, 79, 0.22);
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .cal-legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .cal-dot-sample {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      display: inline-block;
-    }
-
-    .cal-dot-sample.avail {
-      background: rgba(216, 190, 135, 0.55);
-      border: 1px solid var(--gold-dark);
-    }
-
-    .cal-dot-sample.sel {
-      background: var(--teal);
-      border: 1px solid var(--gold);
+      background: #E7CE92;
     }
 
     .chosen-date-bar {
@@ -955,7 +923,12 @@
       }
 
       .calendar-box {
-        padding: 12px 8px 10px;
+        padding: 9px 7px 9px;
+      }
+
+      .cal-nav-btn {
+        width: 34px;
+        height: 34px;
       }
 
       .cal-weekdays,
@@ -965,13 +938,13 @@
 
       .cal-day,
       .cal-cell-empty {
-        min-height: 36px;
+        min-height: 38px;
         font-size: 13px;
         border-radius: 9px;
       }
 
       .cal-title {
-        font-size: 20px;
+        font-size: 19px;
       }
 
       .sep.hide-mob {
@@ -1077,10 +1050,6 @@
             <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span class="wknd">Сб</span><span class="wknd">Вс</span>
           </div>
           <div class="cal-grid" id="calGrid"></div>
-          <div class="cal-legend" aria-hidden="true">
-            <span class="cal-legend-item"><span class="cal-dot-sample avail"></span>Есть свободные окна</span>
-            <span class="cal-legend-item"><span class="cal-dot-sample sel"></span>Выбранный день</span>
-          </div>
         </div>
         <div id="chosenDateBar" class="chosen-date-bar hidden">
           <span>Выбрано:</span>
