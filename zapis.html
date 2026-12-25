@@ -524,8 +524,20 @@
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23123236' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: right 14px center;
-      padding-right: 38px;
+      padding-right: 40px;
+      text-overflow: ellipsis;
       cursor: pointer;
+    }
+
+    .service-full-hint {
+      margin-top: 6px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: rgba(18, 50, 54, 0.05);
+      border-left: 2.5px solid var(--gold);
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--teal);
     }
 
     .field-group label {
@@ -1109,13 +1121,14 @@
           </div>
           <select id="bkService" class="field-input" required>
             <option value="">— Выберите формат —</option>
-            <option value="intro">Ознакомительный консультационный приём — 1 час — 2 500 ₽</option>
-            <option value="viscero">Висцеральная коррекция тела (Висцеропластика) — 1,5–2 ч — 5 000 ₽</option>
-            <option value="fascia">Структурально-биодинамическая фасциопатия — 1,5–2 ч — 6 000 ₽</option>
-            <option value="relax">Оздоровительно-релаксационный массаж — 1,5–2 ч — 5 000 ₽</option>
-            <option value="emotions">Висцеропластика эмоций — 2–2,5 ч — 6 500 ₽</option>
-            <option value="legs">Лёгкие ножки — 1,5 ч — 5 000 ₽</option>
+            <option value="intro">Ознакомительный приём — 2 500 ₽</option>
+            <option value="viscero">Висцеральная коррекция — 5 000 ₽</option>
+            <option value="fascia">Фасциопатия — 6 000 ₽</option>
+            <option value="relax">Релаксационный массаж — 5 000 ₽</option>
+            <option value="emotions">Висцеропластика эмоций — 6 500 ₽</option>
+            <option value="legs">Лёгкие ножки — 5 000 ₽</option>
           </select>
+          <div id="serviceFullHint" class="service-full-hint hidden"></div>
         </div>
 
         <div class="field-group">
@@ -1247,17 +1260,34 @@
       var selectedSummary = document.getElementById('selectedSummary');
       var selectedSummaryText = document.getElementById('selectedSummaryText');
       var SERVICE_CATALOG = {
-        intro: { name: 'Ознакомительный консультационный приём', price: '2 500 ₽' },
-        viscero: { name: 'Висцеральная коррекция тела (Висцеропластика)', price: '5 000 ₽' },
-        fascia: { name: 'Структурально-биодинамическая фасциопатия', price: '6 000 ₽' },
-        relax: { name: 'Оздоровительно-релаксационный массаж', price: '5 000 ₽' },
-        emotions: { name: 'Висцеропластика эмоций', price: '6 500 ₽' },
-        legs: { name: 'Лёгкие ножки', price: '5 000 ₽' }
+        intro: { name: 'Ознакомительный консультационный приём', duration: '1 час', price: '2 500 ₽' },
+        viscero: { name: 'Висцеральная коррекция тела (Висцеропластика)', duration: '1,5–2 ч', price: '5 000 ₽' },
+        fascia: { name: 'Структурально-биодинамическая фасциопатия', duration: '1,5–2 ч', price: '6 000 ₽' },
+        relax: { name: 'Оздоровительно-релаксационный массаж', duration: '1,5–2 ч', price: '5 000 ₽' },
+        emotions: { name: 'Висцеропластика эмоций', duration: '2–2,5 ч', price: '6 500 ₽' },
+        legs: { name: 'Лёгкие ножки', duration: '1,5 ч', price: '5 000 ₽' }
       };
 
       var serviceSelect = document.getElementById('bkService');
+      var serviceFullHint = document.getElementById('serviceFullHint');
       var confServiceRow = document.getElementById('confServiceRow');
       var confService = document.getElementById('confService');
+
+      function updateServiceHint() {
+        if (!serviceFullHint || !serviceSelect) return;
+        var info = SERVICE_CATALOG[serviceSelect.value];
+        if (info) {
+          serviceFullHint.textContent = info.name + ' · ' + info.duration + ' · ' + info.price;
+          serviceFullHint.classList.remove('hidden');
+        } else {
+          serviceFullHint.textContent = '';
+          serviceFullHint.classList.add('hidden');
+        }
+      }
+
+      if (serviceSelect) {
+        serviceSelect.addEventListener('change', updateServiceHint);
+      }
 
       // Auto-select service from ?service=<slug>
       try {
@@ -1267,6 +1297,7 @@
           serviceSelect.value = svcParam;
         }
       } catch (_) {}
+      updateServiceHint();
 
       var nameInput = document.getElementById('bkName');
       var phoneInput = document.getElementById('bkPhone');
