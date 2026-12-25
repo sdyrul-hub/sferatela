@@ -490,6 +490,44 @@
       margin-top: 13px;
     }
 
+    .label-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .label-row label {
+      margin-bottom: 0 !important;
+    }
+
+    .format-more-link {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--gold-dark);
+      border-bottom: 1px solid rgba(176, 141, 79, 0.55);
+      padding-bottom: 1px;
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .format-more-link:hover {
+      color: var(--teal);
+      border-bottom-color: var(--teal);
+    }
+
+    select.field-input {
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: #FFFFFF;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23123236' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 38px;
+      cursor: pointer;
+    }
+
     .field-group label {
       display: block;
       font-size: 12.5px;
@@ -1065,6 +1103,22 @@
         </div>
 
         <div class="field-group">
+          <div class="label-row">
+            <label for="bkService">Выберите формат сеанса</label>
+            <a href="format.html" class="format-more-link">Подробнее о форматах и стоимости</a>
+          </div>
+          <select id="bkService" class="field-input" required>
+            <option value="">— Выберите формат —</option>
+            <option value="intro">Ознакомительный консультационный приём — 1 час — 2 500 ₽</option>
+            <option value="viscero">Висцеральная коррекция тела (Висцеропластика) — 1,5–2 ч — 5 000 ₽</option>
+            <option value="fascia">Структурально-биодинамическая фасциопатия — 1,5–2 ч — 6 000 ₽</option>
+            <option value="relax">Оздоровительно-релаксационный массаж — 1,5–2 ч — 5 000 ₽</option>
+            <option value="emotions">Висцеропластика эмоций — 2–2,5 ч — 6 500 ₽</option>
+            <option value="legs">Лёгкие ножки — 1,5 ч — 5 000 ₽</option>
+          </select>
+        </div>
+
+        <div class="field-group">
           <label for="bkName">Ваше имя</label>
           <input id="bkName" class="field-input" type="text" autocomplete="name" required placeholder="Например, Анна">
         </div>
@@ -1117,6 +1171,10 @@
         <p class="success-lead" id="successLead">Жду вас на приёме! Если появятся вопросы, можно написать в Telegram или позвонить.</p>
 
         <div class="confirm-details">
+          <div class="confirm-row hidden" id="confServiceRow">
+            <span>Формат:</span>
+            <strong id="confService">—</strong>
+          </div>
           <div class="confirm-row">
             <span>Дата:</span>
             <strong id="confDate">—</strong>
@@ -1188,6 +1246,28 @@
       var timesGroup = document.getElementById('timesGroup');
       var selectedSummary = document.getElementById('selectedSummary');
       var selectedSummaryText = document.getElementById('selectedSummaryText');
+      var SERVICE_CATALOG = {
+        intro: { name: 'Ознакомительный консультационный приём', price: '2 500 ₽' },
+        viscero: { name: 'Висцеральная коррекция тела (Висцеропластика)', price: '5 000 ₽' },
+        fascia: { name: 'Структурально-биодинамическая фасциопатия', price: '6 000 ₽' },
+        relax: { name: 'Оздоровительно-релаксационный массаж', price: '5 000 ₽' },
+        emotions: { name: 'Висцеропластика эмоций', price: '6 500 ₽' },
+        legs: { name: 'Лёгкие ножки', price: '5 000 ₽' }
+      };
+
+      var serviceSelect = document.getElementById('bkService');
+      var confServiceRow = document.getElementById('confServiceRow');
+      var confService = document.getElementById('confService');
+
+      // Auto-select service from ?service=<slug>
+      try {
+        var qs = new URLSearchParams(window.location.search);
+        var svcParam = String(qs.get('service') || '').trim().toLowerCase();
+        if (serviceSelect && svcParam && SERVICE_CATALOG[svcParam]) {
+          serviceSelect.value = svcParam;
+        }
+      } catch (_) {}
+
       var nameInput = document.getElementById('bkName');
       var phoneInput = document.getElementById('bkPhone');
       var commentInput = document.getElementById('bkComment');
@@ -1587,13 +1667,22 @@
 
         var nameVal = nameInput.value.trim();
         var phoneVal = phoneInput.value.trim();
+        var serviceSlug = serviceSelect ? serviceSelect.value : '';
+        var serviceInfo = SERVICE_CATALOG[serviceSlug] || null;
+        if (!serviceInfo) {
+          feedback.innerHTML = '<div class="booking-status error">Пожалуйста, выберите формат сеанса.</div>';
+          if (serviceSelect) serviceSelect.focus();
+          return;
+        }
+
         var rawComment = commentInput.value.trim();
         var chosenMessengers = getSelectedMessengers();
         var messengerText = chosenMessengers.join(', ');
-        var commentVal = rawComment;
-        if (messengerText) {
-          commentVal = 'Связаться: ' + messengerText + (rawComment ? ' | ' + rawComment : '');
-        }
+        var parts = [];
+        if (messengerText) parts.push('Связаться: ' + messengerText);
+        if (rawComment) parts.push(rawComment);
+        var tail = parts.join(' | ');
+        var commentVal = 'Формат: ' + serviceInfo.name + ' (' + serviceInfo.price + ').' + (tail ? ' ' + tail : '');
 
         if (nameVal.length < 2) {
           feedback.innerHTML = '<div class="booking-status error">Пожалуйста, укажите ваше имя.</div>';
@@ -1625,6 +1714,12 @@
           .then(function (r) { return r.json(); })
           .then(function (res) {
             if (res && res.ok) {
+              if (serviceInfo && confServiceRow && confService) {
+                confService.textContent = serviceInfo.name + ' (' + serviceInfo.price + ')';
+                confServiceRow.classList.remove('hidden');
+              } else if (confServiceRow) {
+                confServiceRow.classList.add('hidden');
+              }
               confDate.textContent = selectedDateHuman || selectedDateRaw;
               confTime.textContent = selectedTime;
               reachGoal('booking_success');

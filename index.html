@@ -288,7 +288,7 @@
     .buttons-subrow {
       width: 100%;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 12px;
     }
 
@@ -576,16 +576,10 @@
       </article>
     </section>
 
-    <!-- 1 Wide Primary Button + 3 Equal Buttons Row + Online Booking Link -->
-    <nav class="buttons-block anim delay-3" aria-label="Стоимость, запись и каналы">
-      <a href="https://max.ru/se13320869_biz/AaJ6SVqIA-I" target="_blank" rel="noopener" class="btn-clean primary">Формат работы и стоимость</a>
-      <div class="buttons-subrow">
-        <a href="https://t.me/largo_wizard" target="_blank" rel="noopener" class="btn-clean soft">Запись в Telegram</a>
-        <a href="https://t.me/visceroplastica" target="_blank" rel="noopener" class="btn-clean soft">Telegram-канал</a>
-        <a href="https://max.ru/se13320869_biz" target="_blank" rel="noopener" class="btn-clean soft">Канал Max</a>
-      </div>
-      <a href="zapis.html" id="openBookingBtn" class="btn-booking-trigger">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <!-- 1 Wide Primary Booking Button + 2 Equal Channel Buttons + Wide Pricing Link -->
+    <nav class="buttons-block anim delay-3" aria-label="Запись, каналы и стоимость">
+      <a href="zapis.html" id="openBookingBtn" class="btn-clean primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:9px;flex-shrink:0;">
           <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
           <line x1="16" y1="2" x2="16" y2="6"/>
           <line x1="8" y1="2" x2="8" y2="6"/>
@@ -593,6 +587,11 @@
         </svg>
         <span>Онлайн-запись · выбрать свободное время</span>
       </a>
+      <div class="buttons-subrow">
+        <a href="https://t.me/visceroplastica" target="_blank" rel="noopener" class="btn-clean soft">Telegram-канал</a>
+        <a href="https://max.ru/se13320869_biz" target="_blank" rel="noopener" class="btn-clean soft">Канал Max</a>
+      </div>
+      <a href="format.html" class="btn-booking-trigger">Формат работы и стоимость</a>
     </nav>
 
     <!-- Footer -->
@@ -601,6 +600,8 @@
         <span>г. Калининград, Ленинский пр-т, 10</span>
         <span class="sep hide-mob" aria-hidden="true">·</span>
         <a href="tel:+79019630303" class="footer-phone">+7 (901) 963-03-03</a>
+        <span class="sep hide-mob" aria-hidden="true">·</span>
+        <a href="https://t.me/largo_wizard" target="_blank" rel="noopener" class="footer-phone">Написать лично</a>
       </div>
       <p class="disclaimer">
         Услуга не является медицинской, носит оздоровительный характер и не заменяет консультацию врача.
@@ -623,7 +624,7 @@
         ['a[href="https://t.me/largo_wizard"]', 'click_tg_dm'],
         ['a[href="https://t.me/visceroplastica"]', 'click_tg_channel'],
         ['a[href="https://max.ru/se13320869_biz"]', 'click_max_channel'],
-        ['a[href="https://max.ru/se13320869_biz/AaJ6SVqIA-I"]', 'click_pricing']
+        ['a[href="format.html"]', 'click_pricing']
       ];
       goalMap.forEach(function (pair) {
         var el = document.querySelector(pair[0]);
