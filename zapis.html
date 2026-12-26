@@ -1117,16 +1117,16 @@
         <div class="field-group">
           <div class="label-row">
             <label for="bkService">Выберите сеанс</label>
-            <a href="format.html?v=2" class="format-more-link">Подробнее о сеансах и стоимости</a>
+            <a href="format.html?v=3" class="format-more-link">Подробнее о сеансах и стоимости</a>
           </div>
           <select id="bkService" class="field-input" required>
             <option value="">— Выберите сеанс —</option>
-            <option value="intro">Ознакомительный приём — 2 500 ₽</option>
             <option value="viscero">Висцеральная коррекция — 5 000 ₽</option>
-            <option value="fascia">Фасциопатия — 6 000 ₽</option>
             <option value="relax">Релаксационный массаж — 5 000 ₽</option>
-            <option value="emotions">Висцеропластика эмоций — 6 500 ₽</option>
+            <option value="fascia">Фасциопатия — 6 000 ₽</option>
             <option value="legs">Лёгкие ножки — 5 000 ₽</option>
+            <option value="emotions">Телесно-эмоц. освобождение — 6 500 ₽</option>
+            <option value="intro">Ознакомительный приём — 2 500 ₽</option>
           </select>
           <div id="serviceFullHint" class="service-full-hint hidden"></div>
         </div>
@@ -1260,12 +1260,12 @@
       var selectedSummary = document.getElementById('selectedSummary');
       var selectedSummaryText = document.getElementById('selectedSummaryText');
       var SERVICE_CATALOG = {
-        intro: { name: 'Ознакомительный консультационный приём', duration: '1 час', price: '2 500 ₽' },
-        viscero: { name: 'Висцеральная коррекция тела (Висцеропластика)', duration: '1,5–2 ч', price: '5 000 ₽' },
-        fascia: { name: 'Структурально-биодинамическая фасциопатия', duration: '1,5–2 ч', price: '6 000 ₽' },
-        relax: { name: 'Оздоровительно-релаксационный массаж', duration: '1,5–2 ч', price: '5 000 ₽' },
-        emotions: { name: 'Висцеропластика эмоций', duration: '2–2,5 ч', price: '6 500 ₽' },
-        legs: { name: 'Лёгкие ножки', duration: '1,5 ч', price: '5 000 ₽' }
+        viscero: { name: 'Висцеральная коррекция тела (Висцеропластика)', duration: '1,5 ч', price: '5 000 ₽' },
+        relax: { name: 'Оздоровительно-релаксационный массаж', duration: '1,5 ч', price: '5 000 ₽' },
+        fascia: { name: 'Структурально-биодинамическая фасциопатия', duration: '1,5 ч', price: '6 000 ₽' },
+        legs: { name: 'Лёгкие ножки', duration: '1,5 ч', price: '5 000 ₽' },
+        emotions: { name: 'Телесно-эмоциональное освобождение', duration: '2 ч', price: '6 500 ₽' },
+        intro: { name: 'Ознакомительный консультационный приём', duration: '1 ч', price: '2 500 ₽' }
       };
 
       var serviceSelect = document.getElementById('bkService');
